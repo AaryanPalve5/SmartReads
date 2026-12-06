@@ -257,6 +257,5 @@ zenreads-ai/
 
 <div align="center">
 
-Built with ❤️ using **Spring Boot**, **Angular**, and **Google Gemini**
 
 </div>

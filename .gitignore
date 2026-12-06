@@ -1,0 +1,21 @@
+# Build & Dependencies
+**/target/
+**/node_modules/
+**/dist/
+**/tmp/
+**/.angular/
+
+# Environment & Sensitive configs
+.env
+**/.env
+
+# Logs
+**/logs/
+*.log
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
