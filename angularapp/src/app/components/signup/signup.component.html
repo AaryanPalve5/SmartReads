@@ -1,0 +1,155 @@
+<div class="auth-page">
+  <div class="auth-wrapper signup-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1 class="brand-text">BookHeaven</h1>
+        <h2>Create an account</h2>
+        <p>Join our community of readers today.</p>
+      </div>
+
+      <div *ngIf="errorMessage" class="alert-error">
+        {{ errorMessage }}
+      </div>
+
+      <form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label class="form-label" for="username">Username</label>
+            <input
+              id="username"
+              type="text"
+              formControlName="username"
+              placeholder="johndoe"
+              class="form-control"
+              [class.input-error]="isSubmitted && signupForm.get('username')?.invalid"
+            />
+            <div *ngIf="isSubmitted && signupForm.get('username')?.errors as errors" class="error-text">
+              <span *ngIf="errors['required']">Username is required</span>
+            </div>
+          </div>
+          <div class="form-group flex-1">
+            <label class="form-label" for="mobile">Mobile Number</label>
+            <input
+              id="mobile"
+              type="text"
+              formControlName="mobileNumber"
+              placeholder="1234567890"
+              class="form-control"
+              [class.input-error]="isSubmitted && signupForm.get('mobileNumber')?.invalid"
+            />
+            <div *ngIf="isSubmitted && signupForm.get('mobileNumber')?.errors as errors" class="error-text">
+              <span *ngIf="errors['required']">Mobile is required</span>
+              <span *ngIf="errors['pattern']">Invalid mobile number format</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">Email address</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="john@example.com"
+            class="form-control"
+            [class.input-error]="isSubmitted && signupForm.get('email')?.invalid"
+          />
+          <div *ngIf="isSubmitted && signupForm.get('email')?.errors as errors" class="error-text">
+            <span *ngIf="errors['required']">Email is required</span>
+            <span *ngIf="errors['pattern']">Please enter a valid email</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group flex-1">
+            <label class="form-label" for="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              formControlName="password"
+              placeholder="••••••••"
+              class="form-control"
+              [class.input-error]="isSubmitted && signupForm.get('password')?.invalid"
+            />
+            <div *ngIf="isSubmitted && signupForm.get('password')?.errors as errors" class="error-text">
+              <span *ngIf="errors['required']">Password is required</span>
+              <span *ngIf="errors['minlength']">At least 6 chars</span>
+            </div>
+          </div>
+
+          <div class="form-group flex-1">
+            <label class="form-label" for="confirmPassword">Confirm Password</label>
+            <input
+              id="confirmPassword"
+              type="password"
+              formControlName="confirmPassword"
+              placeholder="••••••••"
+              class="form-control"
+              [class.input-error]="isSubmitted && (signupForm.get('confirmPassword')?.invalid || signupForm.errors?.['passwordMismatch'])"
+            />
+            <div *ngIf="isSubmitted" class="error-text">
+              <span *ngIf="signupForm.get('confirmPassword')?.errors?.['required']">Required</span>
+              <span *ngIf="!signupForm.get('confirmPassword')?.errors?.['required'] && signupForm.errors?.['passwordMismatch']">Passwords do not match</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100 mt-2">Create Account</button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Already have an account? <a routerLink="/login">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Registration Success Modal -->
+<div class="modal-overlay" *ngIf="showSuccessModal">
+  <div class="modal-box">
+    <h3 class="modal-title">Success</h3>
+    <p class="modal-message">User Registration is Successful!</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" (click)="onModalOk()">Continue to Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- OTP Verification Modal -->
+<div class="modal-overlay" *ngIf="showOtpModal">
+  <div class="modal-box">
+    <h3 class="modal-title">Verify Email & Mobile</h3>
+    <p class="modal-message">We've sent a 6-digit OTP to your email and mobile number.</p>
+    
+    <div *ngIf="otpError" class="alert-error">
+      {{ otpError }}
+    </div>
+
+    <div class="form-group">
+      <label>Email OTP</label>
+      <input 
+        type="text" 
+        [(ngModel)]="otpValue" 
+        placeholder="Enter 6-digit Email OTP" 
+        class="form-control text-center otp-input" 
+        maxlength="6"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Mobile OTP</label>
+      <input 
+        type="text" 
+        [(ngModel)]="mobileOtpValue" 
+        placeholder="Enter 6-digit Mobile OTP" 
+        class="form-control text-center otp-input mt-2" 
+        maxlength="6"
+      />
+    </div>
+    
+    <div class="modal-actions">
+      <button class="btn btn-outline" (click)="closeOtpModal()">Cancel</button>
+      <button class="btn btn-primary" (click)="verifyOtpAndRegister()">Verify & Register</button>
+    </div>
+  </div>
+</div>
